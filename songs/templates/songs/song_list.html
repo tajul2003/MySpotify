@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MySpotify</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #ffecd2, #fcb69f);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h2 {
+            font-size: 3rem;
+            margin: 0;
+            color: #ff4e50;
+            text-shadow: 1px 1px 3px #fff;
+        }
+
+        .search-container {
+            max-width: 700px;
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        .search-container input {
+            width: 80%;
+            padding: 12px 15px;
+            border-radius: 25px;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-size: 1rem;
+            outline: none;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        .search-container input:focus {
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            transform: scale(1.02);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            max-width: 700px;
+            margin: 30px auto 50px auto;
+        }
+
+        li {
+            background: rgba(255,255,255,0.9);
+            margin-bottom: 25px;
+            padding: 25px 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        li:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 20px rgba(0,0,0,0.2);
+        }
+
+        li strong {
+            display: block;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #ff4e50;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 10px;
+            outline: none;
+        }
+
+        p {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h2 {
+                font-size: 2.2rem;
+            }
+
+            .search-container input {
+                width: 90%;
+            }
+
+            li {
+                padding: 18px 15px;
+            }
+
+            li strong {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+    <script>
+        function searchSongs() {
+            const input = document.getElementById('songSearch').value.toLowerCase();
+            const songs = document.querySelectorAll('ul li');
+            
+            songs.forEach(song => {
+                const title = song.querySelector('strong').innerText.toLowerCase();
+                if (title.includes(input)) {
+                    song.style.display = '';
+                } else {
+                    song.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h2>🎵 MySpotify – Personal Online Music Player</h2>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="songSearch" placeholder="Search for songs..." onkeyup="searchSongs()">
+    </div>
+
+    <ul>
+        {% for song in songs %}
+        <li>
+            <strong>{{ song.title }}</strong>
+            <audio controls>
+                <source src="{{ song.audio_file.url }}" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </li>
+        {% empty %}
+        <p>No songs available. Upload from Admin Panel.</p>
+        {% endfor %}
+    </ul>
+</body>
+</html>
